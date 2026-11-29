@@ -7,17 +7,35 @@
 <title>WanoCoder — Daily Progress</title>
 <style>
 :root {
+  color-scheme:light;
   --bg:#f5f7fb; --surface:#ffffff; --surface-soft:#f8fafc;
   --ink:#182230; --muted:#687587; --line:#e5eaf1;
   --accent:#315fce; --accent-dark:#244ba8; --accent-soft:#edf2ff;
   --green:#25845b; --green-soft:#eaf7f0; --red:#b94b4b;
   --shadow:0 8px 28px rgba(25,42,70,.07);
+  --control-bg:#fff; --control-border:#dce3ed; --button-bg:#eef1f6;
+  --button-ink:#344154; --button-hover:#e3e8f0; --quote-ink:#29447d;
+  --quote-muted:#65799f; --label:#586579; --placeholder:#9aa5b3;
+  --focus-ring:#315fce44;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#111827; --surface:#1f2937; --surface-soft:#263244;
+  --ink:#e5eaf2; --muted:#a3afbf; --line:#374457;
+  --accent:#8baaff; --accent-dark:#a8beff; --accent-soft:#29395a;
+  --green:#6bd3a0; --green-soft:#203d35; --red:#ff8585;
+  --shadow:0 8px 28px rgba(0,0,0,.24);
+  --control-bg:#182230; --control-border:#455267; --button-bg:#303c4e;
+  --button-ink:#e1e8f2; --button-hover:#3b4960; --quote-ink:#d2defc;
+  --quote-muted:#aabbe1; --label:#b5c0d0; --placeholder:#8794a7;
+  --focus-ring:#8baaff66;
 }
 *{box-sizing:border-box}
 body{
   margin:0; min-height:100vh; color:var(--ink);
   background:var(--bg);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:background-color .2s,color .2s;
 }
 .shell{width:min(1050px,94%);margin:0 auto;padding:28px 0 48px}
 header{
@@ -38,9 +56,9 @@ header{
 .quote{
   margin-top:22px;padding:15px 17px;background:var(--accent-soft);
   border-left:3px solid var(--accent);border-radius:9px;
-  color:#29447d;font-size:15px;line-height:1.5
+  color:var(--quote-ink);font-size:15px;line-height:1.5
 }
-.quote small{display:block;color:#65799f;font-size:11px;margin-top:4px}
+.quote small{display:block;color:var(--quote-muted);font-size:11px;margin-top:4px}
 main{margin-top:25px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:0 2px 16px}
 .toolbar h2{margin:0;font-size:23px;letter-spacing:-.5px}
@@ -53,12 +71,12 @@ button{
 }
 button:hover{transform:translateY(-1px)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{
-  outline:3px solid #315fce44;outline-offset:2px
+  outline:3px solid var(--focus-ring);outline-offset:2px
 }
-.primary{background:var(--accent);color:white}
+.primary{background:var(--accent);color:#fff}
 .primary:hover{background:var(--accent-dark)}
-.secondary{background:#eef1f6;color:#344154}
-.secondary:hover{background:#e3e8f0}
+.secondary{background:var(--button-bg);color:var(--button-ink)}
+.secondary:hover{background:var(--button-hover)}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 #days{display:grid;gap:15px}
 .day-card{
@@ -70,19 +88,19 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .created{color:var(--muted);font-size:12px;margin-top:5px}
 .day-tag{background:var(--green-soft);color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:650}
 .section-label{
-  display:block;color:#586579;font-size:11px;font-weight:750;
+  display:block;color:var(--label);font-size:11px;font-weight:750;
   letter-spacing:.8px;text-transform:uppercase;margin:17px 0 7px
 }
 .task-row{display:flex;gap:9px}
 .task-input,.reflection{
-  width:100%;min-width:0;padding:11px 12px;border:1px solid #dce3ed;
-  border-radius:9px;background:#fff;color:var(--ink);font:13px inherit;
+  width:100%;min-width:0;padding:11px 12px;border:1px solid var(--control-border);
+  border-radius:9px;background:var(--control-bg);color:var(--ink);font:13px inherit;
   font-family:inherit;font-size:13px
 }
-.task-input:focus,.reflection:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px #315fce15}
+.task-input:focus,.reflection:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--focus-ring)}
 .task-input{flex:1}
 .add-task{background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.add-task:hover{background:#e0e9ff}
+.add-task:hover{background:var(--button-hover)}
 .task-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
 .task-item{
   display:flex;align-items:center;gap:10px;padding:10px 11px;
@@ -91,20 +109,20 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 }
 .task-item input{width:16px;height:16px;accent-color:var(--green);flex:none}
 .task-text{flex:1;overflow-wrap:anywhere}
-.task-item.done .task-text{text-decoration:line-through;color:#8a96a5}
-.delete-task{background:transparent;color:#a2aab5;padding:3px 7px;font-size:18px}
-.delete-task:hover{background:#fff0f0;color:var(--red)}
+.task-item.done .task-text{text-decoration:line-through;color:var(--muted)}
+.delete-task{background:transparent;color:var(--muted);padding:3px 7px;font-size:18px}
+.delete-task:hover{background:var(--surface-soft);color:var(--red)}
 .reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
 .reflection{min-height:78px;resize:vertical;line-height:1.5}
-.reflection::placeholder,.task-input::placeholder{color:#9aa5b3}
-.delete-day{margin-top:13px;padding:6px 0;background:transparent;color:#a15c5c;font-size:12px}
+.reflection::placeholder,.task-input::placeholder{color:var(--placeholder)}
+.delete-day{margin-top:13px;padding:6px 0;background:transparent;color:var(--red);font-size:12px}
 .delete-day:hover{text-decoration:underline;transform:none}
 .empty{
   text-align:center;padding:40px 20px;background:var(--surface);
-  border:1px dashed #cbd4e1;border-radius:13px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:13px;color:var(--muted);
   font-size:14px;line-height:1.7
 }
-.footer{text-align:center;color:#8a95a4;font-size:11px;margin-top:22px;line-height:1.6}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px;line-height:1.6}
 #backupFile{display:none}
 @media(max-width:650px){
   .clockbox{text-align:left}
@@ -142,6 +160,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
       <p>A simple record of what you planned, what you did and what comes next.</p>
     </div>
     <div class="actions">
+      <button class="secondary" id="themeToggle" type="button" aria-pressed="false">🌙 Dark theme</button>
       <button class="secondary" id="exportBtn" type="button">↓ Export backup</button>
       <button class="secondary" id="importBtn" type="button">↑ Import backup</button>
       <input id="backupFile" type="file" accept=".json,application/json">
@@ -160,12 +179,34 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 (() => {
   // Keep this key unchanged so the previous WanoCoder version can reuse its saved records.
   const STORAGE_KEY = "wanocoder_daily_log_v1";
+  const THEME_KEY = "wanocoder_theme_v1";
   const BACKUP_FORMAT = "wanocoder-daily-log";
   const BACKUP_VERSION = 1;
   const daysEl = document.getElementById("days");
   const addDayBtn = document.getElementById("addDay");
   const fileInput = document.getElementById("backupFile");
+  const themeToggle = document.getElementById("themeToggle");
   let logs = load();
+
+  function loadTheme(){
+    try{return localStorage.getItem(THEME_KEY)==="dark"?"dark":"light";}
+    catch(_){return "light";}
+  }
+  function applyTheme(theme){
+    const isDark=theme==="dark";
+    document.documentElement.dataset.theme=isDark?"dark":"light";
+    themeToggle.textContent=isDark?"☀️ Light theme":"🌙 Dark theme";
+    themeToggle.setAttribute("aria-pressed",String(isDark));
+    document.querySelector('meta[name="theme-color"]').content=isDark?"#111827":"#f5f7fb";
+  }
+  function saveTheme(theme){
+    applyTheme(theme);
+    try{localStorage.setItem(THEME_KEY,theme);}catch(_){/* Theme still works for this page view. */}
+  }
+  applyTheme(loadTheme());
+  themeToggle.addEventListener("click",()=>{
+    saveTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+  });
 
   function load(){
     try{
@@ -346,4 +387,4 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 })();
 </script>
 </body>
-  </html>
+</html>
