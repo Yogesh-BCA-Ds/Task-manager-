@@ -193,7 +193,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
   }
   function timeLabel(iso){
     const d=new Date(iso);
-    return Number.isNaN(d.getTime()) ? "time unavailable" : d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+    return Number.isNaN(d.getTime()) ? "time unavailable" : d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",hour12:true});
   }
   function escapeHTML(value){
     return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -322,10 +322,10 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
       if(!confirm("Import "+parsed.entries.length+" daily card(s)? This will replace the entries currently saved in this browser."))return;
       logs=parsed.entries.map(log=>({
         date:log.date,
-        createdAt:typeof log.createdAt==="string"?log.createdAt:new Date(log.date+"T00:00:00").toISOString(),
+        createdAt:typeof log.createdAt=== "string"?log.createdAt:new Date(log.date+"T00:00:00").toISOString(),
         tasks:log.tasks.map(task=>({text:task.text,done:task.done})),
-        doneNote:typeof log.doneNote==="string"?log.doneNote:"",
-        pendingNote:typeof log.pendingNote==="string"?log.pendingNote:""
+        doneNote:typeof log.doneNote=== "string"?log.doneNote:"",
+        pendingNote:typeof log.pendingNote=== "string"?log.pendingNote:""
       }));
       save();render();
       alert("Backup imported successfully.");
@@ -340,7 +340,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
     const now=new Date();
     document.getElementById("clock").textContent=
       now.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})+
-      " · "+now.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+      " · "+now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true});
   }
   ensureToday();render();updateClock();setInterval(updateClock,1000);
 })();
