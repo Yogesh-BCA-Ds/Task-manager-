@@ -5,386 +5,1259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f7fb">
 <title>WanoCoder — Daily Progress</title>
+
 <style>
 :root {
   color-scheme:light;
-  --bg:#f5f7fb; --surface:#ffffff; --surface-soft:#f8fafc;
-  --ink:#182230; --muted:#687587; --line:#e5eaf1;
-  --accent:#315fce; --accent-dark:#244ba8; --accent-soft:#edf2ff;
-  --green:#25845b; --green-soft:#eaf7f0; --red:#b94b4b;
-  --shadow:0 8px 28px rgba(25,42,70,.07);
-  --control-bg:#fff; --control-border:#dce3ed; --button-bg:#eef1f6;
-  --button-ink:#344154; --button-hover:#e3e8f0; --quote-ink:#29447d;
-  --quote-muted:#65799f; --label:#586579; --placeholder:#9aa5b3;
-  --focus-ring:#315fce44;
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --surface-soft:#f8fafc;
+  --ink:#182230;
+  --muted:#687587;
+  --line:#e5eaf1;
+  --accent:#315fce;
+  --accent-dark:#244ba8;
+  --accent-soft:#edf2ff;
+  --green:#25845b;
+  --green-soft:#eaf7f0;
+  --red:#b94b4b;
+  --control-bg:#fff;
+  --control-border:#dce3ed;
+  --button-bg:#eef1f6;
+  --button-ink:#344154;
+  --button-hover:#e3e8f0;
+  --label:#586579;
+  --placeholder:#9aa5b3;
 }
+
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --bg:#111827; --surface:#1f2937; --surface-soft:#263244;
-  --ink:#e5eaf2; --muted:#a3afbf; --line:#374457;
-  --accent:#8baaff; --accent-dark:#a8beff; --accent-soft:#29395a;
-  --green:#6bd3a0; --green-soft:#203d35; --red:#ff8585;
-  --shadow:0 8px 28px rgba(0,0,0,.24);
-  --control-bg:#182230; --control-border:#455267; --button-bg:#303c4e;
-  --button-ink:#e1e8f2; --button-hover:#3b4960; --quote-ink:#d2defc;
-  --quote-muted:#aabbe1; --label:#b5c0d0; --placeholder:#8794a7;
-  --focus-ring:#8baaff66;
+  --bg:#111827;
+  --surface:#1f2937;
+  --surface-soft:#263244;
+  --ink:#e5eaf2;
+  --muted:#a3afbf;
+  --line:#374457;
+  --accent:#8baaff;
+  --accent-dark:#a8beff;
+  --accent-soft:#29395a;
+  --green:#6bd3a0;
+  --green-soft:#203d35;
+  --red:#ff8585;
+  --control-bg:#182230;
+  --control-border:#455267;
+  --button-bg:#303c4e;
+  --button-ink:#e1e8f2;
+  --button-hover:#3b4960;
+  --label:#b5c0d0;
+  --placeholder:#8794a7;
 }
-*{box-sizing:border-box}
-body{
-  margin:0; min-height:100vh; color:var(--ink);
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
   background:var(--bg);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  transition:background-color .2s,color .2s;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-.shell{width:min(1050px,94%);margin:0 auto;padding:28px 0 48px}
-header{
-  background:var(--surface); border:1px solid var(--line); border-radius:18px;
-  padding:24px clamp(18px,4vw,32px); box-shadow:var(--shadow);
+
+.shell {
+  width:min(1000px,94%);
+  margin:0 auto;
+  padding:25px 0 45px;
 }
-.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
-.brand h1{font-size:clamp(27px,4vw,36px);letter-spacing:-1.2px;margin:0;font-weight:750}
-.brand p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.github{
-  display:inline-block;margin-top:10px;color:var(--accent);font-size:13px;
-  text-decoration:none;font-weight:600
+
+header {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:23px;
 }
-.github:hover{text-decoration:underline}
-.clockbox{text-align:right}
-.clock-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px}
-#clock{font-size:17px;font-weight:650;margin-top:5px;font-variant-numeric:tabular-nums}
-.quote{
-  margin-top:22px;padding:15px 17px;background:var(--accent-soft);
-  border-left:3px solid var(--accent);border-radius:9px;
-  color:var(--quote-ink);font-size:15px;line-height:1.5
+
+.header-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  flex-wrap:wrap;
 }
-.quote small{display:block;color:var(--quote-muted);font-size:11px;margin-top:4px}
-main{margin-top:25px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:0 2px 16px}
-.toolbar h2{margin:0;font-size:23px;letter-spacing:-.5px}
-.toolbar p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-button{
-  border:0;border-radius:9px;padding:10px 14px;cursor:pointer;
-  font:600 13px inherit;font-family:inherit;font-weight:650;
-  transition:background .15s,transform .15s
+
+.brand h1 {
+  font-size:32px;
+  margin:0;
+  font-weight:750;
 }
-button:hover{transform:translateY(-1px)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{
-  outline:3px solid var(--focus-ring);outline-offset:2px
+
+.brand p {
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:14px;
 }
-.primary{background:var(--accent);color:#fff}
-.primary:hover{background:var(--accent-dark)}
-.secondary{background:var(--button-bg);color:var(--button-ink)}
-.secondary:hover{background:var(--button-hover)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-#days{display:grid;gap:15px}
-.day-card{
-  background:var(--surface);border:1px solid var(--line);border-radius:15px;
-  padding:20px;box-shadow:0 4px 15px rgba(25,42,70,.035)
+
+.github {
+  display:inline-block;
+  margin-top:10px;
+  color:var(--accent);
+  font-size:13px;
+  text-decoration:none;
+  font-weight:600;
 }
-.day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.day-date{font-size:18px;font-weight:700;letter-spacing:-.3px}
-.created{color:var(--muted);font-size:12px;margin-top:5px}
-.day-tag{background:var(--green-soft);color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:650}
-.section-label{
-  display:block;color:var(--label);font-size:11px;font-weight:750;
-  letter-spacing:.8px;text-transform:uppercase;margin:17px 0 7px
+
+.github:hover { text-decoration:underline; }
+
+.clockbox { text-align:right; }
+
+.clock-label {
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
-.task-row{display:flex;gap:9px}
-.task-input,.reflection{
-  width:100%;min-width:0;padding:11px 12px;border:1px solid var(--control-border);
-  border-radius:9px;background:var(--control-bg);color:var(--ink);font:13px inherit;
-  font-family:inherit;font-size:13px
+
+#clock {
+  font-size:16px;
+  font-weight:650;
+  margin-top:5px;
 }
-.task-input:focus,.reflection:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--focus-ring)}
-.task-input{flex:1}
-.add-task{background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.add-task:hover{background:var(--button-hover)}
-.task-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
-.task-item{
-  display:flex;align-items:center;gap:10px;padding:10px 11px;
-  border:1px solid var(--line);border-radius:8px;background:var(--surface-soft);
-  font-size:13px
+
+.quote {
+  margin-top:20px;
+  padding:14px 16px;
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+  border-radius:9px;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.5;
 }
-.task-item input{width:16px;height:16px;accent-color:var(--green);flex:none}
-.task-text{flex:1;overflow-wrap:anywhere}
-.task-item.done .task-text{text-decoration:line-through;color:var(--muted)}
-.delete-task{background:transparent;color:var(--muted);padding:3px 7px;font-size:18px}
-.delete-task:hover{background:var(--surface-soft);color:var(--red)}
-.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
-.reflection{min-height:78px;resize:vertical;line-height:1.5}
-.reflection::placeholder,.task-input::placeholder{color:var(--placeholder)}
-.delete-day{margin-top:13px;padding:6px 0;background:transparent;color:var(--red);font-size:12px}
-.delete-day:hover{text-decoration:underline;transform:none}
-.empty{
-  text-align:center;padding:40px 20px;background:var(--surface);
-  border:1px dashed var(--line);border-radius:13px;color:var(--muted);
-  font-size:14px;line-height:1.7
+
+.quote small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
 }
-.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px;line-height:1.6}
-#backupFile{display:none}
-@media(max-width:650px){
-  .clockbox{text-align:left}
-  .header-top{flex-direction:column}
-  .reflection-grid{grid-template-columns:1fr}
-  .task-row{flex-wrap:wrap}
-  .add-task{min-height:40px}
-  .toolbar{align-items:flex-start}
-  .actions{width:100%}
-  .actions button{flex:1}
+
+main { margin-top:24px; }
+
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.toolbar h2 {
+  margin:0;
+  font-size:22px;
+}
+
+.toolbar p {
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+button {
+  border:0;
+  border-radius:8px;
+  padding:10px 13px;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:650;
+  font-size:13px;
+}
+
+button:hover { opacity:.9; }
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.primary {
+  background:var(--accent);
+  color:white;
+}
+
+.secondary {
+  background:var(--button-bg);
+  color:var(--button-ink);
+}
+
+#days {
+  display:grid;
+  gap:12px;
+}
+
+.day-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px 17px;
+  box-shadow:0 3px 12px rgba(25,42,70,.035);
+}
+
+.day-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.day-date {
+  font-size:16px;
+  font-weight:700;
+}
+
+.created {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.day-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.day-tag {
+  background:var(--green-soft);
+  color:var(--green);
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:650;
+}
+
+.done-button {
+  background:var(--accent-soft);
+  color:var(--accent);
+  padding:7px 12px;
+}
+
+.section-label {
+  display:block;
+  color:var(--label);
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  margin:15px 0 7px;
+}
+
+.task-row {
+  display:flex;
+  gap:8px;
+}
+
+.task-input {
+  flex:1;
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid var(--control-border);
+  border-radius:8px;
+  background:var(--control-bg);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13px;
+}
+
+.add-task {
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+
+.task-list {
+  list-style:none;
+  padding:0;
+  margin:9px 0 0;
+  display:grid;
+  gap:6px;
+}
+
+.task-item {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface-soft);
+  font-size:13px;
+}
+
+.task-item input {
+  width:16px;
+  height:16px;
+  accent-color:var(--green);
+}
+
+.task-text {
+  flex:1;
+  overflow-wrap:anywhere;
+}
+
+.task-item.done .task-text {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.delete-task {
+  background:transparent;
+  color:var(--muted);
+  padding:2px 7px;
+  font-size:18px;
+}
+
+.delete-day {
+  margin-top:12px;
+  padding:5px 0;
+  background:transparent;
+  color:var(--red);
+  font-size:12px;
+}
+
+.summary-panel {
+  margin-top:13px;
+  padding:14px;
+  background:var(--surface-soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+.summary-heading {
+  font-size:14px;
+  font-weight:750;
+}
+
+.summary-copy {
+  margin:7px 0 10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.progress-track {
+  height:7px;
+  background:var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-track span {
+  display:block;
+  height:100%;
+  background:var(--green);
+}
+
+.graph-wrap { margin-top:14px; }
+
+.graph-title {
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+
+.productivity-graph {
+  display:block;
+  width:100%;
+  max-width:480px;
+  height:auto;
+}
+
+.graph-legend {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.empty {
+  text-align:center;
+  padding:35px 20px;
+  background:var(--surface);
+  border:1px dashed var(--line);
+  border-radius:12px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:22px;
+  line-height:1.6;
+}
+
+#backupFile { display:none; }
+
+@media(max-width:650px) {
+  .clockbox { text-align:left; }
+  .header-top { flex-direction:column; }
+  .day-actions { width:100%; }
+  .actions { width:100%; }
+  .actions button { flex:1; }
+  .task-row { flex-wrap:wrap; }
+  .add-task { min-height:40px; }
 }
 </style>
 </head>
 <body>
 <div class="shell">
+
 <header>
   <div class="header-top">
     <div class="brand">
       <h1>WanoCoder</h1>
       <p>Yogesh · Learning, building and moving forward.</p>
-      <a class="github" href="https://github.com/yogesh-bca-ds" target="_blank" rel="noopener noreferrer">github.com/yogesh-bca-ds ↗</a>
+      <a class="github"
+         href="https://github.com/yogesh-bca-ds"
+         target="_blank"
+         rel="noopener noreferrer">
+         github.com/yogesh-bca-ds ↗
+      </a>
     </div>
+
     <div class="clockbox">
       <div class="clock-label">Local date &amp; time</div>
       <div id="clock">Loading…</div>
     </div>
   </div>
-  <div class="quote">“Great things are done by a series of small things brought together.”<small>— Vincent van Gogh</small></div>
+
+  <div class="quote">
+    “Great things are done by a series of small things brought together.”
+    <small>— Vincent van Gogh</small>
+  </div>
 </header>
 
 <main>
   <div class="toolbar">
     <div>
       <h2>Daily progress</h2>
-      <p>A simple record of what you planned, what you did and what comes next.</p>
+      <p>A simple record of what you planned and what you accomplished.</p>
     </div>
+
     <div class="actions">
-      <button class="secondary" id="themeToggle" type="button" aria-pressed="false">🌙 Dark theme</button>
-      <button class="secondary" id="exportBtn" type="button">↓ Export backup</button>
-      <button class="secondary" id="importBtn" type="button">↑ Import backup</button>
+      <button class="secondary" id="themeToggle" type="button">
+        🌙 Dark theme
+      </button>
+
+      <button class="secondary" id="exportBtn" type="button">
+        ↓ Export backup
+      </button>
+
+      <button class="secondary" id="importBtn" type="button">
+        ↑ Import backup
+      </button>
+
       <input id="backupFile" type="file" accept=".json,application/json">
-      <button class="primary" id="addDay" type="button">＋ Add today's card</button>
+
+      <button class="primary" id="addDay" type="button">
+        ＋ Add today's card
+      </button>
     </div>
   </div>
+
   <section id="days" aria-live="polite"></section>
 </main>
+
 <div class="footer">
   Your entries are saved in this browser on this device.<br>
   Export a backup regularly to keep a separate copy of your progress.
 </div>
+
 </div>
 
 <script>
 (() => {
-  // Keep this key unchanged so the previous WanoCoder version can reuse its saved records.
+
   const STORAGE_KEY = "wanocoder_daily_log_v1";
   const THEME_KEY = "wanocoder_theme_v1";
   const BACKUP_FORMAT = "wanocoder-daily-log";
   const BACKUP_VERSION = 1;
+
   const daysEl = document.getElementById("days");
   const addDayBtn = document.getElementById("addDay");
   const fileInput = document.getElementById("backupFile");
   const themeToggle = document.getElementById("themeToggle");
+
   let logs = load();
 
-  function loadTheme(){
-    try{return localStorage.getItem(THEME_KEY)==="dark"?"dark":"light";}
-    catch(_){return "light";}
+  // THEME MANAGEMENT
+
+  function loadTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY) === "dark"
+        ? "dark"
+        : "light";
+    } catch (_) {
+      return "light";
+    }
   }
-  function applyTheme(theme){
-    const isDark=theme==="dark";
-    document.documentElement.dataset.theme=isDark?"dark":"light";
-    themeToggle.textContent=isDark?"☀️ Light theme":"🌙 Dark theme";
-    themeToggle.setAttribute("aria-pressed",String(isDark));
-    document.querySelector('meta[name="theme-color"]').content=isDark?"#111827":"#f5f7fb";
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+
+    document.documentElement.dataset.theme =
+      isDark ? "dark" : "light";
+
+    themeToggle.textContent =
+      isDark ? "☀️ Light theme" : "🌙 Dark theme";
+
+    themeToggle.setAttribute(
+      "aria-pressed",
+      String(isDark)
+    );
+
+    document.querySelector(
+      'meta[name="theme-color"]'
+    ).content = isDark ? "#111827" : "#f5f7fb";
   }
-  function saveTheme(theme){
+
+  function saveTheme(theme) {
     applyTheme(theme);
-    try{localStorage.setItem(THEME_KEY,theme);}catch(_){/* Theme still works for this page view. */}
+
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {}
   }
+
   applyTheme(loadTheme());
-  themeToggle.addEventListener("click",()=>{
-    saveTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+  themeToggle.addEventListener("click", () => {
+    const current =
+      document.documentElement.dataset.theme;
+
+    saveTheme(current === "dark" ? "light" : "dark");
   });
 
-  function load(){
-    try{
-      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed.filter(validLog) : [];
-    }catch(_){ return []; }
+
+  // DATA MANAGEMENT
+
+  function load() {
+    try {
+      const parsed = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+      );
+
+      return Array.isArray(parsed)
+        ? parsed.filter(validLog)
+        : [];
+
+    } catch (_) {
+      return [];
+    }
   }
-  function validLog(log){
-    return log && typeof log.date === "string" &&
+
+  function validLog(log) {
+    return log &&
+      typeof log.date === "string" &&
       /^\d{4}-\d{2}-\d{2}$/.test(log.date) &&
       Array.isArray(log.tasks) &&
-      log.tasks.every(t => t && typeof t.text === "string" && typeof t.done === "boolean");
+      log.tasks.every(task =>
+        task &&
+        typeof task.text === "string" &&
+        typeof task.done === "boolean"
+      );
   }
-  function save(){
-    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(logs));}
-    catch(_){alert("The browser could not save your changes. Export a backup and check available browser storage.");}
+
+  function save() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(logs)
+      );
+    } catch (_) {
+      alert(
+        "The browser could not save your changes. Export a backup and check available browser storage."
+      );
+    }
   }
-  function todayKey(){
-    const d=new Date();
-    return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+
+  function todayKey() {
+    const d = new Date();
+
+    return [
+      d.getFullYear(),
+      String(d.getMonth() + 1).padStart(2, "0"),
+      String(d.getDate()).padStart(2, "0")
+    ].join("-");
   }
-  function dateLabel(key){
-    const [y,m,d]=key.split("-").map(Number);
-    return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+  function dateLabel(key) {
+    const [y, m, d] = key.split("-").map(Number);
+
+    return new Date(y, m - 1, d).toLocaleDateString(
+      undefined,
+      {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }
+    );
   }
-  function timeLabel(iso){
-    const d=new Date(iso);
-    return Number.isNaN(d.getTime()) ? "time unavailable" : d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",hour12:true});
+
+  function timeLabel(iso) {
+    const d = new Date(iso);
+
+    return Number.isNaN(d.getTime())
+      ? "time unavailable"
+      : d.toLocaleTimeString(undefined, {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true
+        });
   }
-  function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
   }
-  function findLog(date){return logs.find(log=>log.date===date);}
-  function ensureToday(){
-    const key=todayKey();
-    if(!findLog(key)){
-      logs.unshift({date:key,createdAt:new Date().toISOString(),tasks:[],doneNote:"",pendingNote:""});
+
+  function findLog(date) {
+    return logs.find(log => log.date === date);
+  }
+
+  function ensureToday() {
+    const key = todayKey();
+
+    if (!findLog(key)) {
+      logs.unshift({
+        date: key,
+        createdAt: new Date().toISOString(),
+        tasks: []
+      });
+
       save();
     }
   }
-  function render(){
-    logs.sort((a,b)=>b.date.localeCompare(a.date));
-    addDayBtn.disabled=Boolean(findLog(todayKey()));
-    if(!logs.length){
-      daysEl.innerHTML='<div class="empty">Your daily logbook is ready.<br>Add a card to start recording your progress.</div>';
+
+
+  // PRODUCTIVITY GRAPH
+
+  function productivityGraph() {
+
+    const recent = [...logs]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-7);
+
+    if (!recent.length) return "";
+
+    const width = recent.length * 54 + 20;
+    const height = 142;
+    const base = 112;
+
+    const bars = recent.map((log, i) => {
+
+      const total = log.tasks.length;
+
+      const completed = log.tasks.filter(
+        task => task.done
+      ).length;
+
+      const percent = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+      const barHeight = total
+        ? Math.max(4, percent * 0.82)
+        : 3;
+
+      const x = 12 + i * 54;
+
+      const label = log.date.slice(5);
+
+      return `
+        <g>
+          <rect
+            x="${x}"
+            y="${base - barHeight}"
+            width="28"
+            height="${barHeight}"
+            rx="5"
+            fill="var(--accent)"
+            opacity="${total ? ".9" : ".22"}"
+          />
+
+          <text
+            x="${x + 14}"
+            y="130"
+            text-anchor="middle"
+            font-size="9"
+            fill="var(--muted)"
+          >${label}</text>
+
+          <text
+            x="${x + 14}"
+            y="${Math.max(12, base - barHeight - 5)}"
+            text-anchor="middle"
+            font-size="9"
+            fill="var(--ink)"
+          >${total ? percent + "%" : "—"}</text>
+        </g>
+      `;
+
+    }).join("");
+
+    return `
+      <div class="graph-wrap">
+
+        <div class="graph-title">
+          Last ${recent.length} recorded days
+        </div>
+
+        <svg
+          class="productivity-graph"
+          viewBox="0 0 ${width} ${height}"
+          role="img"
+          aria-label="Task completion percentage for recent days"
+        >
+          ${bars}
+        </svg>
+
+        <div class="graph-legend">
+          Completed tasks ÷ total tasks
+        </div>
+
+      </div>
+    `;
+  }
+
+
+  // RENDER DAILY CARDS
+
+  function render() {
+
+    logs.sort((a, b) =>
+      b.date.localeCompare(a.date)
+    );
+
+    addDayBtn.disabled =
+      Boolean(findLog(todayKey()));
+
+    if (!logs.length) {
+
+      daysEl.innerHTML = `
+        <div class="empty">
+          Your daily logbook is ready.<br>
+          Add a card to start recording your progress.
+        </div>
+      `;
+
       return;
     }
-    daysEl.innerHTML=logs.map(log=>{
-      const completed=log.tasks.filter(t=>t.done).length;
-      const total=log.tasks.length;
+
+    daysEl.innerHTML = logs.map(log => {
+
+      const completed = log.tasks.filter(
+        task => task.done
+      ).length;
+
+      const total = log.tasks.length;
+
+      const percent = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
       return `
-      <article class="day-card">
-        <div class="day-head">
-          <div><div class="day-date">${escapeHTML(dateLabel(log.date))}</div>
-          <div class="created">Card created at ${escapeHTML(timeLabel(log.createdAt))}</div></div>
-          <span class="day-tag">${completed} / ${total} tasks completed</span>
-        </div>
-        <label class="section-label" for="task-${escapeHTML(log.date)}">Tasks for the day</label>
-        <form class="task-row" data-form="${escapeHTML(log.date)}">
-          <input class="task-input" id="task-${escapeHTML(log.date)}" name="task" maxlength="180" placeholder="Add a task…" autocomplete="off">
-          <button class="add-task" type="submit">Add task</button>
-        </form>
-        <ul class="task-list">
-          ${log.tasks.map((task,i)=>`
-            <li class="task-item ${task.done?"done":""}">
-              <input type="checkbox" data-toggle="${escapeHTML(log.date)}" data-index="${i}" ${task.done?"checked":""} aria-label="Mark task complete">
-              <span class="task-text">${escapeHTML(task.text)}</span>
-              <button class="delete-task" type="button" data-delete-task="${escapeHTML(log.date)}" data-index="${i}" aria-label="Delete task">×</button>
-            </li>`).join("")}
-        </ul>
-        <div class="reflection-grid">
-          <div><label class="section-label" for="done-${escapeHTML(log.date)}">What I actually did</label>
-            <textarea class="reflection" id="done-${escapeHTML(log.date)}" data-note="doneNote" data-date="${escapeHTML(log.date)}" placeholder="Record what you really accomplished…">${escapeHTML(log.doneNote||"")}</textarea>
+        <article class="day-card">
+
+          <div class="day-head">
+
+            <div>
+              <div class="day-date">
+                ${escapeHTML(dateLabel(log.date))}
+              </div>
+
+              <div class="created">
+                Card created at
+                ${escapeHTML(timeLabel(log.createdAt))}
+              </div>
+            </div>
+
+            <div class="day-actions">
+
+              <span class="day-tag">
+                ${completed} / ${total} tasks completed
+              </span>
+
+              <button
+                class="done-button"
+                type="button"
+                data-summary="${escapeHTML(log.date)}"
+                aria-expanded="false"
+              >
+                Done
+              </button>
+
+            </div>
+
           </div>
-          <div><label class="section-label" for="pending-${escapeHTML(log.date)}">Pending / carry forward</label>
-            <textarea class="reflection" id="pending-${escapeHTML(log.date)}" data-note="pendingNote" data-date="${escapeHTML(log.date)}" placeholder="What remains for another day?">${escapeHTML(log.pendingNote||"")}</textarea>
+
+          <label
+            class="section-label"
+            for="task-${escapeHTML(log.date)}"
+          >
+            Tasks for the day
+          </label>
+
+          <form
+            class="task-row"
+            data-form="${escapeHTML(log.date)}"
+          >
+
+            <input
+              class="task-input"
+              id="task-${escapeHTML(log.date)}"
+              name="task"
+              maxlength="180"
+              placeholder="Add a task…"
+              autocomplete="off"
+            >
+
+            <button class="add-task" type="submit">
+              Add task
+            </button>
+
+          </form>
+
+          <ul class="task-list">
+
+            ${log.tasks.map((task, i) => `
+
+              <li class="task-item ${task.done ? "done" : ""}">
+
+                <input
+                  type="checkbox"
+                  data-toggle="${escapeHTML(log.date)}"
+                  data-index="${i}"
+                  ${task.done ? "checked" : ""}
+                  aria-label="Mark task complete"
+                >
+
+                <span class="task-text">
+                  ${escapeHTML(task.text)}
+                </span>
+
+                <button
+                  class="delete-task"
+                  type="button"
+                  data-delete-task="${escapeHTML(log.date)}"
+                  data-index="${i}"
+                  aria-label="Delete task"
+                >
+                  ×
+                </button>
+
+              </li>
+
+            `).join("")}
+
+          </ul>
+
+          <div
+            class="summary-panel"
+            data-panel="${escapeHTML(log.date)}"
+            hidden
+          >
+
+            <div class="summary-heading">
+              Your daily summary
+            </div>
+
+            <p class="summary-copy">
+              ${
+                total
+                  ? `${completed} of ${total} tasks completed (${percent}%).`
+                  : "No tasks were added to this day yet."
+              }
+
+              ${
+                percent === 100 && total
+                  ? "Everything on your list is complete."
+                  : total - completed
+                    ? `${total - completed} task(s) still pending.`
+                    : "Keep recording your progress, one task at a time."
+              }
+            </p>
+
+            <div class="progress-track">
+              <span style="width:${percent}%"></span>
+            </div>
+
+            ${productivityGraph()}
+
           </div>
-        </div>
-        <button class="delete-day" type="button" data-delete-day="${escapeHTML(log.date)}">Delete this day's card</button>
-      </article>`;
+
+          <button
+            class="delete-day"
+            type="button"
+            data-delete-day="${escapeHTML(log.date)}"
+          >
+            Delete this day's card
+          </button>
+
+        </article>
+      `;
+
     }).join("");
   }
 
-  addDayBtn.addEventListener("click",()=>{
-    const key=todayKey();
-    if(!findLog(key)){
-      logs.unshift({date:key,createdAt:new Date().toISOString(),tasks:[],doneNote:"",pendingNote:""});
-      save();render();
+</script>
+  // ADD TODAY'S CARD
+
+  addDayBtn.addEventListener("click", () => {
+
+    const key = todayKey();
+
+    if (!findLog(key)) {
+
+      logs.unshift({
+        date: key,
+        createdAt: new Date().toISOString(),
+        tasks: []
+      });
+
+      save();
+      render();
     }
+
   });
-  daysEl.addEventListener("submit",event=>{
-    const form=event.target.closest("form[data-form]");
-    if(!form)return;
+
+
+  // ADD TASK
+
+  daysEl.addEventListener("submit", event => {
+
+    const form = event.target.closest("form[data-form]");
+
+    if (!form) return;
+
     event.preventDefault();
-    const input=form.querySelector("input[name='task']");
-    const text=input.value.trim();
-    if(!text){input.focus();return;}
-    const log=findLog(form.dataset.form);
-    if(log){log.tasks.push({text,done:false});save();render();}
-  });
-  daysEl.addEventListener("change",event=>{
-    const input=event.target.closest("input[data-toggle]");
-    if(!input)return;
-    const log=findLog(input.dataset.toggle);
-    const task=log&&log.tasks[Number(input.dataset.index)];
-    if(task){task.done=input.checked;save();render();}
-  });
-  daysEl.addEventListener("input",event=>{
-    const area=event.target.closest("textarea[data-note]");
-    if(!area)return;
-    const log=findLog(area.dataset.date);
-    if(log){log[area.dataset.note]=area.value;save();}
-  });
-  daysEl.addEventListener("click",event=>{
-    const delTask=event.target.closest("button[data-delete-task]");
-    const delDay=event.target.closest("button[data-delete-day]");
-    if(delTask){
-      const log=findLog(delTask.dataset.deleteTask);
-      if(log){log.tasks.splice(Number(delTask.dataset.index),1);save();render();}
+
+    const input = form.querySelector("input[name='task']");
+
+    const text = input.value.trim();
+
+    if (!text) {
+      input.focus();
+      return;
     }
-    if(delDay){
-      const date=delDay.dataset.deleteDay;
-      if(confirm("Delete the entire card for "+dateLabel(date)+"? This cannot be undone.")){
-        logs=logs.filter(log=>log.date!==date);save();render();
-      }
+
+    const log = findLog(form.dataset.form);
+
+    if (log) {
+
+      log.tasks.push({
+        text: text,
+        done: false
+      });
+
+      save();
+      render();
     }
+
   });
 
-  document.getElementById("exportBtn").addEventListener("click",()=>{
-    const backup={
-      format:BACKUP_FORMAT,version:BACKUP_VERSION,
-      exportedAt:new Date().toISOString(),
-      entries:logs
-    };
-    const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download="wanocoder-backup-"+todayKey()+".json";
-    document.body.appendChild(link);link.click();link.remove();
-    URL.revokeObjectURL(url);
+
+  // MARK TASK COMPLETE / INCOMPLETE
+
+  daysEl.addEventListener("change", event => {
+
+    const input = event.target.closest("input[data-toggle]");
+
+    if (!input) return;
+
+    const log = findLog(input.dataset.toggle);
+
+    const task = log &&
+      log.tasks[Number(input.dataset.index)];
+
+    if (task) {
+
+      task.done = input.checked;
+
+      save();
+      render();
+    }
+
   });
 
-  document.getElementById("importBtn").addEventListener("click",()=>fileInput.click());
-  fileInput.addEventListener("change",async()=>{
-    const file=fileInput.files && fileInput.files[0];
-    if(!file)return;
-    try{
-      const parsed=JSON.parse(await file.text());
-      if(!parsed || parsed.format!==BACKUP_FORMAT || parsed.version!==BACKUP_VERSION || !Array.isArray(parsed.entries)){
-        throw new Error("This file is not a supported WanoCoder backup.");
+
+  // DELETE TASK / DELETE DAILY CARD / SHOW SUMMARY
+
+  daysEl.addEventListener("click", event => {
+
+    // DONE BUTTON
+
+    const summaryButton = event.target.closest(
+      "button[data-summary]"
+    );
+
+    if (summaryButton) {
+
+      const panel = daysEl.querySelector(
+        '[data-panel="' + summaryButton.dataset.summary + '"]'
+      );
+
+      if (panel) {
+
+        panel.hidden = !panel.hidden;
+
+        summaryButton.setAttribute(
+          "aria-expanded",
+          String(!panel.hidden)
+        );
+
+        summaryButton.textContent =
+          panel.hidden ? "Done" : "Hide summary";
       }
-      if(!parsed.entries.every(validLog))throw new Error("The backup contains invalid or incomplete entries.");
-      if(!confirm("Import "+parsed.entries.length+" daily card(s)? This will replace the entries currently saved in this browser."))return;
-      logs=parsed.entries.map(log=>({
-        date:log.date,
-        createdAt:typeof log.createdAt=== "string"?log.createdAt:new Date(log.date+"T00:00:00").toISOString(),
-        tasks:log.tasks.map(task=>({text:task.text,done:task.done})),
-        doneNote:typeof log.doneNote=== "string"?log.doneNote:"",
-        pendingNote:typeof log.pendingNote=== "string"?log.pendingNote:""
+
+      return;
+    }
+
+
+    // DELETE TASK
+
+    const delTask = event.target.closest(
+      "button[data-delete-task]"
+    );
+
+    if (delTask) {
+
+      const log = findLog(delTask.dataset.deleteTask);
+
+      if (log) {
+
+        log.tasks.splice(
+          Number(delTask.dataset.index),
+          1
+        );
+
+        save();
+        render();
+      }
+
+      return;
+    }
+
+
+    // DELETE DAILY CARD
+
+    const delDay = event.target.closest(
+      "button[data-delete-day]"
+    );
+
+    if (delDay) {
+
+      const date = delDay.dataset.deleteDay;
+
+      if (confirm(
+        "Delete the entire card for " +
+        dateLabel(date) +
+        "? This cannot be undone."
+      )) {
+
+        logs = logs.filter(
+          log => log.date !== date
+        );
+
+        save();
+        render();
+      }
+    }
+
+  });
+
+
+  // EXPORT BACKUP
+
+  document.getElementById("exportBtn").addEventListener(
+    "click",
+    () => {
+
+      const backup = {
+        format: BACKUP_FORMAT,
+        version: BACKUP_VERSION,
+        exportedAt: new Date().toISOString(),
+        entries: logs
+      };
+
+      const blob = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+      );
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = url;
+
+      link.download =
+        "wanocoder-backup-" +
+        todayKey() +
+        ".json";
+
+      document.body.appendChild(link);
+
+      link.click();
+
+      link.remove();
+
+      URL.revokeObjectURL(url);
+
+    }
+  );
+
+
+  // IMPORT BACKUP
+
+  document.getElementById("importBtn").addEventListener(
+    "click",
+    () => fileInput.click()
+  );
+
+
+  fileInput.addEventListener("change", async () => {
+
+    const file = fileInput.files &&
+      fileInput.files[0];
+
+    if (!file) return;
+
+    try {
+
+      const parsed = JSON.parse(
+        await file.text()
+      );
+
+      if (
+        !parsed ||
+        parsed.format !== BACKUP_FORMAT ||
+        parsed.version !== BACKUP_VERSION ||
+        !Array.isArray(parsed.entries)
+      ) {
+
+        throw new Error(
+          "This file is not a supported WanoCoder backup."
+        );
+
+      }
+
+      if (!parsed.entries.every(validLog)) {
+
+        throw new Error(
+          "The backup contains invalid or incomplete entries."
+        );
+
+      }
+
+      if (!confirm(
+        "Import " +
+        parsed.entries.length +
+        " daily card(s)? This will replace the entries currently saved in this browser."
+      )) {
+        return;
+      }
+
+      logs = parsed.entries.map(log => ({
+
+        date: log.date,
+
+        createdAt:
+          typeof log.createdAt === "string"
+            ? log.createdAt
+            : new Date(
+                log.date + "T00:00:00"
+              ).toISOString(),
+
+        tasks: log.tasks.map(task => ({
+          text: task.text,
+          done: task.done
+        }))
+
       }));
-      save();render();
+
+      save();
+      render();
+
       alert("Backup imported successfully.");
-    }catch(error){
-      alert("Could not import backup: "+error.message);
-    }finally{
-      fileInput.value="";
+
+    } catch (error) {
+
+      alert(
+        "Could not import backup: " +
+        error.message
+      );
+
+    } finally {
+
+      fileInput.value = "";
+
     }
+
   });
 
-  function updateClock(){
-    const now=new Date();
-    document.getElementById("clock").textContent=
-      now.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})+
-      " · "+now.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true});
+
+  // LIVE CLOCK
+
+  function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+
+      now.toLocaleDateString(undefined, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      })
+
+      + " · " +
+
+      now.toLocaleTimeString(undefined, {
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+
   }
-  ensureToday();render();updateClock();setInterval(updateClock,1000);
+
+
+  // INITIALIZE WEBSITE
+
+  ensureToday();
+
+  render();
+
+  updateClock();
+
+  setInterval(updateClock, 1000);
+
 })();
 </script>
+
 </body>
 </html>
